@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Clock Town</title>
+<meta name="description" content="Turn the clock hands to open the bakery and start the train. A telling the time game for ages 6 to 7, in Bulgarian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fdcec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='55' rx='46' ry='40' fill='%23ffd23f'/%3E%3Ccircle cx='33' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='67' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='35' cy='46' r='8' fill='%234b2456'/%3E%3Ccircle cx='65' cy='46' r='8' fill='%234b2456'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+#stage{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(var(--s1,#4cb7dc),var(--s2,#ffe3cf))}
+#orb{position:absolute;width:13cqmin;aspect-ratio:1;border-radius:50%;translate:-50% -50%;left:var(--ox);top:var(--oy);background:#ffd23f;box-shadow:0 0 50px #ffe98f}
+#orb.moon{background:#f4f0ff;box-shadow:inset -3cqmin -1cqmin 0 #b9b3dd}
+#face{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;gap:3cqw}
+#clock{height:min(100%,86cqw);max-height:60cqh;aspect-ratio:1;touch-action:none;cursor:grab;flex:none}
+#clock text{font:700 15px "Balsamiq Sans",sans-serif;text-anchor:middle;dominant-baseline:central;fill:#4b2456}
+#clock .mins text{font-size:7px;fill:#c3354a}
+#hint{width:clamp(70px,20cqmin,150px);background:var(--cream);border-radius:22px;padding:8px;text-align:center;font-size:clamp(20px,5cqmin,34px)}
+#ok{position:relative}
+#town{display:flex;align-items:flex-end;justify-content:space-evenly;height:34%;background:linear-gradient(transparent 72%,#7bbf6a 72%);padding:0 1cqw;gap:1cqw}
+.house{flex:0 1 150px;height:88%;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .3s}
+.house svg{width:100%;height:100%;overflow:visible}
+.house i{position:absolute;top:36%;font-style:normal;font-size:min(9cqh,9cqw);line-height:1}
+.house.goal{transform:scale(1.12);transform-origin:bottom;z-index:2}
+.house.goal .wall{stroke:#ffd23f;stroke-width:6}
+.house .door{fill:#4b2456}.house.open .door{fill:#ffe98f}.house.open{animation:hop .3s 6 alternate}
+.night .house:not(.open) svg{filter:brightness(.6)}
+@container (max-width:560px){#face{gap:8px}#clock{height:auto;width:70cqw}#hint{position:absolute;left:8px;top:0;width:76px;padding:4px}#ok{position:absolute;right:8px;bottom:0}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="orb"></div>
+  <div id="face"><div id="hint" hidden></div><svg id="clock" viewBox="-100 -100 200 200" role="img"></svg><button class="big" id="ok"></button></div>
+  <div id="town"></div>
+</main>
+<script src="kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
