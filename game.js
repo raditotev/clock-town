@@ -52,7 +52,7 @@ function render() {
   $('#hint').hidden = slips < 2; $('#hint').textContent = digits(goal);
   $('#town').innerHTML = PLACES.map((p, i) => `<div class="house ${i === place ? 'goal' : ''}"><svg viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path class="wall" d="M10 42h80v66H10z" fill="${p.c}"/><path d="M0 46L50 6L100 46z" fill="${p.r}"/><path class="door" d="M36 108V86a14 14 0 0 1 28 0v22z"/></svg><i>${p.e}</i></div>`).join('');
 }
-function ask() { if (!busy) return K.say(K.t(...PLACES[place].ask).replace('{t}', words(goal)) + ' ' + K.t('Нагласи часовника.', 'Set the clock.')); }
+function ask() { if (!busy) return K.say(K.t(...PLACES[place].ask).replace('{t}', words(goal)) + '|' + K.t('Нагласи часовника.', 'Set the clock.')); }
 
 /* Dragging either hand turns both, as on a real clock. */
 let drag = null;
@@ -82,7 +82,7 @@ $('#ok').onclick = async () => {
   if (busy) return; drop();
   if (time % 720 !== goal % 720) {
     slips++; K.sfx.no(); K.shake($('#clock')); $('#hint').hidden = slips < 2;
-    return K.say(K.t(`Часовникът показва ${words(time)}. Трябва ни ${words(goal)}.`, `The clock says ${words(time)}. We need ${words(goal)}.`));
+    return K.say(K.t(`Часовникът показва ${words(time)}.|Трябва ни ${words(goal)}.`, `The clock says ${words(time)}.|We need ${words(goal)}.`));
   }
   busy = true;
   if (time !== goal) { time = goal; drawTime(); }
